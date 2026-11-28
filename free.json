@@ -1,23 +1,23 @@
 {
-  "version": "0.1.4",
-  "notes": "0.1.4 已就绪。这一版主要修 macOS 桌面体验和插件/主题兼容性，免费版功能范围不变。\n\n**编辑**\n\n- 正文列两侧空白右键恢复视图菜单（行宽 / 阅读模式 / 滚动）；满宽时正文右键也能调行宽；正文和嵌入块仍出编辑器菜单\n\n**桌面与启动**\n\n- macOS 主窗口启动明显加快\n- 只给当前工作区启动文件监听，减少启动时反复弹文件授权\n- 外部修改更可靠：支持 Typora 式原子保存、后台 tab 切回刷新、窗口被遮住时更新，并有 10 秒兜底检查\n- 崩溃恢复与安全模式更稳；文档打开失败会提示原因并允许重试\n\n**插件、主题与外观**\n\n- 修复免费版把主题/插件误判为「需要更新 Morz」的问题：兼容性按核心版本判断，不再拿 0.1.x 去比\n- 插件设置与卸载改为图标按钮，窄卡片不再被文字撑开\n- macOS 15 中文字体缺失时补上苹方、冬青和系统字体兜底\n- macOS 图标按系统网格留白，Finder / Dock 中不再偏大\n\n**验证**\n\n- `npm run check:versions`\n- `npm run build:lite`\n- `node scripts/e2e.mjs free-edition`\n- `npm run verify:public`",
-  "pub_date": "2026-11-25T15:54:55.775Z",
+  "version": "0.1.5",
+  "notes": "0.1.5 已就绪。这一版集中修编辑、属性、搜索、附件和图片处理，桌面窗口与插件安装也更稳。\n\n**编辑**\n\n- 表格插入统一为网格选择；斜杠 `/table` 直接插入 2×2\n- 隐藏标记不再打断方向键、词删除和双击选词；标题退格保留换行并回到上一行\n- 修正链接回车、混合加粗、行内公式提交后的光标位置，以及链接/图片边界删除\n- 未闭合代码围栏离开时自动补收尾；Callout 懒延续在块结构处停止\n- 首行缩进不再影响图片；修正引用间距；切换标签保留选区\n\n**属性与 YAML**\n\n- 布尔属性改为复选框；数字/日期非法输入标红不写回，日期支持多种手写格式归一化\n- 空值语义统一：标量 `\"\"`、多行 `|`、列表 `[]`；清空值不再误删属性\n- 按库记忆属性类型；重复键和无法卡片化的行给出提示\n- 属性显示三态（展开/折叠/隐藏）与全库属性总览\n- 标签编辑器支持回车加标签、× 删除、多行粘贴拆分、Tab 连续录入\n\n**搜索与文件**\n\n- 搜索命中文件名和标题；新建/重命名后立即能搜到；隐藏目录不再出现；结果可在新标签打开\n- 桌面文件夹工作区里 Office / HTML 附件不再从文件树消失\n- 修正重命名后 `[[链接]]` 不更新的问题\n\n**图片与画廊**\n\n- 图床内置到「设置 › 图片」，旧插件配置和密钥保留；插件市场不再单独提供\n- 修复重启后图片不显示、画廊远程链接、嵌入图片编辑\n- 画廊工具栏改为图标 + 悬停子菜单/紧凑溢出；图片可框选复制/剪切，选中只描边不染色\n- 链接块图可缩放；点击图片选中源码，链接图直接打开\n\n**桌面与插件**\n\n- 重启后窗口按屏幕工作区回收，不再越界\n- 插件安装失败自动回滚；首次加载有提示；引擎下载更稳\n- 插件可切换阅读/专注模式\n- 修正菜单说明层级与深色主题下的可读性；侧栏可复制文件夹路径\n\n**验证**\n\n- `npm run check:versions`\n- `npm run build:lite`\n- `node scripts/e2e.mjs free-edition`\n- `npm run verify:public`",
+  "pub_date": "2026-11-28T16:39:09.638Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://count.morz.app/v0.1.4/Morz_0.1.4_x64-setup.exe?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcW5scG9EMCtGa3hnK3FqdGRaK3RHWVpRVnE4SU11bmx1ZUN1T05CZWt5ckFyQmxCTGRQc1V2U1BTeXEzRTVTQmpaeVpYVTBycnJqMXlLelE0TWR4TXdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE1MzYyCWZpbGU6TW9yel8wLjEuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjQKZXlhdzk0NjRrakVrcWxrdnpKTVM0L05aZGI5eFUybG9nRHFpZTBzR1VuU21vTVRDZ0JMeFd2K1VzOTJvUy9tL25BSzlLakYrR0dwZXVTN2FmM25EQXc9PQo="
+      "url": "https://count.morz.app/v0.1.5/Morz_0.1.5_x64-setup.exe?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcW1ldjFoOVRSem5pdHV4WUtVUmNLT0E2SHoydDNaYkM1RHQ2dnhxYTlTZFlmMGsxbllNT09GTHVxbm1kbkVaVDE5UDVJV3lnY3JVZXplTmxMTjBiSGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNTUzCWZpbGU6TW9yel8wLjEuNV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjUKSHRtOS9qaHB2d3VDVjlNUy9SZ3c0SVhKYS9Pdm94ZlY2M210SHhvelRVL20yVGZGeXVzTFY3TWYyNmlGcDlNR2M2K1BoZXNrVEpPY3hSYXdqMENiQXc9PQo="
     },
     "linux-x86_64": {
-      "url": "https://count.morz.app/v0.1.4/Morz_0.1.4_amd64.AppImage?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXNhemlVYjJ3Tm5EZG9kU1BsOFFPR1FFYjBadGhqL0dBaXJvUzhpUU1DMUw2Z2w4bkVxTWpvL29hZ28xaUtBQXMvdmtULzdJQlpicGxpUklIRHowMGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE5NzgyCWZpbGU6TW9yel8wLjEuNF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMS40CjVIaUMvOWNUanRKamtwMkxHRWRkTXNGS3dpT0taVHpNa2dZNXplUHQ1NHV5bnhzOFg2Y3JqbGN0M2tzbDM4NFFKYXArN2ZaV0pNb1AzNDFvc25zNEF3PT0K"
+      "url": "https://count.morz.app/v0.1.5/Morz_0.1.5_amd64.AppImage?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWdwNXRqTzZISm1va3VES1o5cHZQcU8wc29jdTFxYzd0OFJkbEh5TEloRDFnVGtLTzZpZ2VYZE04eVBXaHZXK2dHai85MlQ2QUJpUkhXaTB4QXZyN1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgzODQwCWZpbGU6TW9yel8wLjEuNV9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMS41Cjc5T1dMSitSL3RvZ01aUlQzcUp1NGtKTnl4ekltemo4Q3Q1bjBlNDQ5MnhpWDErWlQyeXorK2dsN29KaFZFY2wvcXFFMldLOUxZSmM5bjEyQUc0ZkFnPT0K"
     },
     "darwin-aarch64": {
-      "url": "https://count.morz.app/v0.1.4/Morz_0.1.4_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXVWUjIwbTAzSi9jZjBzeEpHNElLZFlkZXVucmhWZHpaRkJvQitzWnl0K05may8vbEpZb1o5UzVWZ053NmZhdmRGMncvcGF1N3RIN0tFTWdqQnFubkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE5NDU3CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4xLjQKVVgwaTMxak5IaWE3eDl6OW1uNWRJQjBoWVF5MURsMFBQVU5ueThieFZwd042bHg5aGRVYzNwbmlEUEJxSVdWSDIvZmxBVmJ6KzBOaHZ6UENTUmtKQ1E9PQo="
+      "url": "https://count.morz.app/v0.1.5/Morz_0.1.5_universal.app.tar.gz?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWsxODBRSTROaWxSd3RIaUFpOCtyb3g3UUNmNDBFWTZBbjk1UG1uTkZ3OWZNRG5DRDlxL2RGSXJGdjJXSlZDaUZVdFMwelFOTitxTjVaZiswMkhwY1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNjc3CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4xLjUKUGdJWEd6Z0Rab2tXNzJUL3JIVFBDRkloM2VKSXFkdFY4VFc4MDNqaVEzWkJNdEp2ZGdjdWt1amhYaXB5dWZsdE8zM1U1c1RVc2NiMjE3QnNCTFE4Q0E9PQo="
     },
     "darwin-x86_64": {
-      "url": "https://count.morz.app/v0.1.4/Morz_0.1.4_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXVWUjIwbTAzSi9jZjBzeEpHNElLZFlkZXVucmhWZHpaRkJvQitzWnl0K05may8vbEpZb1o5UzVWZ053NmZhdmRGMncvcGF1N3RIN0tFTWdqQnFubkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjE5NDU3CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4xLjQKVVgwaTMxak5IaWE3eDl6OW1uNWRJQjBoWVF5MURsMFBQVU5ueThieFZwd042bHg5aGRVYzNwbmlEUEJxSVdWSDIvZmxBVmJ6KzBOaHZ6UENTUmtKQ1E9PQo="
+      "url": "https://count.morz.app/v0.1.5/Morz_0.1.5_universal.app.tar.gz?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWsxODBRSTROaWxSd3RIaUFpOCtyb3g3UUNmNDBFWTZBbjk1UG1uTkZ3OWZNRG5DRDlxL2RGSXJGdjJXSlZDaUZVdFMwelFOTitxTjVaZiswMkhwY1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNjc3CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4xLjUKUGdJWEd6Z0Rab2tXNzJUL3JIVFBDRkloM2VKSXFkdFY4VFc4MDNqaVEzWkJNdEp2ZGdjdWt1amhYaXB5dWZsdE8zM1U1c1RVc2NiMjE3QnNCTFE4Q0E9PQo="
     }
   }
 }
