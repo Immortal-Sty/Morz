@@ -55,6 +55,8 @@ morz-my-plugin/
 
 - `permissions` 取最小集：`vault:read` / `vault:write` / `workspace` /
   `editor:insert` / `editor:highlight` / `editor:direct` / `views` / `settings` / `http`。
+- 需要外部 CSS 时在 `manifest.json` 写 `"styles": "styles.css"`；不写就不会请求样式文件。
+  用 JS 注入样式的插件不用声明。
 - 用 `http` 时必须写 `network` 允许的域名；首次访问还会让用户确认。
 - `minAppVersion` 写你实际测试过的最低版本；低版本客户端会拒绝安装。
 
@@ -225,6 +227,12 @@ certutil -hashfile main.js SHA256
 - `http` 必须配 `network` 域名白名单；密钥用 `ctx.settings` 的 `secret` 字段，
   不要写进文档或仓库。
 - 不要使用 `eval` / `new Function`、运行时加载远程脚本、Node/Electron 模块。
+  **唯一例外（仅限官方索引的第一方插件）**：必须整段执行的第三方图形引擎
+  （如 drawio GraphViewer）可以间接 `eval` 加载，但须同时满足：地址在
+  `manifest.network` 的固定白名单内；首选源用 `sha256` 钉死并逐字节校验；
+  下载后本地缓存、之后离线可用；不得拼接或执行用户内容；兜底源只允许厂商
+  官方固定地址（如 `viewer.diagrams.net`）。例外须在条目 `changelog` 或
+  仓库 README 写明（Morz drawio 即此例）。
 - **官方索引**：CI 校验 + 维护者人工审查；**社区索引**：确定性校验 + AI 审核
   （配置了 LLM key 时），`reject` 或审核失败不收录。AI 审核是辅助门禁，不是安全保证；
   市场统一展示，不显示来源徽章；安装前请自己确认权限。

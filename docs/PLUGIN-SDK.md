@@ -5,7 +5,7 @@
 
 v1.2 新增**编辑器直控**（`ctx.editor.view / registerExtension / runCommand / cm`）：
 插件可以直接拿到 CodeMirror 6 视图、注册 CM6 扩展、复用内置格式命令——见
-[「`ctx.editor` — 编辑器直控」](#ctxeditor--编辑器直控)。manifest 的 `"sdk": 1` 不变，旧插件不受影响。
+[「`ctx.editor` — 编辑器直控」](#ctxeditor-编辑器直控)。manifest 的 `"sdk": 1` 不变，旧插件不受影响。
 
 本文是 **API 参考**。想从零写一个能装、能调试、能发布的插件，先看
 [`PLUGIN-DEVELOPMENT.md`](./PLUGIN-DEVELOPMENT.md)（含完整示例与安装/打包步骤）。
@@ -480,6 +480,25 @@ const off = ctx.markdown.codeBlock("chart", async (source, el) => {
 
 插件里不要用 `window.setInterval`——插件被禁用后它会继续跑。
 
+### `ctx.markdown` — 代码块与图表
+
+| 方法 | 说明 |
+|---|---|
+| `codeBlock(tag, handler)` | ` ```tag ` 代码块 → 自定义渲染；`handler(source, el, meta)`，`meta.mode` 为 `"editor"` / `"export"` |
+| `diagramControls(host)` | 给图表挂宿主统一工具栏：缩放 −/＋、重置、下载 SVG、全屏（与 ` ```mermaid ` 完全一致）。**不要自己再造工具栏**；导出模式不要调用。返回 detach，重渲染/卸载前调用 |
+
+```js
+ctx.markdown.codeBlock("mydiagram", async (source, el, meta) => {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = await renderToSvg(source);
+  el.replaceChildren(wrap);
+  // 编辑态挂统一工具栏；导出不带交互控件
+  if (meta?.mode !== "export") ctx.markdown.diagramControls(wrap);
+});
+```
+
+插件块的 `</>` 源码按钮由编辑器统一提供（`.md-plugin-wrap` 右上角），无需插件处理。
+
 ### `ctx.http` — 访问网络
 
 插件访问第三方 API 请用 `ctx.http`，**不要直接 `fetch`**：浏览器的同源策略会拦住
@@ -502,7 +521,17 @@ const res = await ctx.http.request("https://api.example.com/v1/items", {
   body: JSON.stringify({ name: "x" }),
 });
 // res = { status, headers, body }
+
+// 二进制资源（wasm / 词典 / 模型等 >5MB 资产）：
+const bin = await ctx.http.request("https://cdn.example.com/engine@1.0.0.bin", { responseType: "bytes" });
+// bin.bytes 是 Uint8Array（bin.body 为空串）；结构化克隆友好，可直接 ctx.storage.set 缓存
 ```
+
+**下载即代码**：`responseType: "bytes"` 让插件能拿到可执行物（wasm 是代码）。
+约定：URL 里钉死版本号；资产随插件 Release 附件发布；下载后先做
+`crypto.subtle.digest("SHA-256")` 校验（main.js 内置期望哈希常量），不符则
+拒绝落盘、拒绝实例化。参考实现：`morz.plantuml`（wasm 引擎）与 `morz.drawio`
+（viewer 脚本）两个官方插件。
 
 | 规则 | 说明 |
 |---|---|
