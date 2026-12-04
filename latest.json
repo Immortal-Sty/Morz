@@ -1,27 +1,19 @@
 {
-  "version": "0.3.11",
-  "notes": "0.3.11 聚焦编辑手感、导出与窗口稳定性，本版 Windows / macOS / Linux / Android 同步发布。\n\n**编辑与选择**\n\n- 块手柄可拖动：设置里开启块手柄后，按住手柄把整块拖到别处；单击仍打开快捷菜单，框选与行内选择的分工不变\n- 拖动选中文本按字符移动：拖到目标位置精确插入，不再整块搬移；正文列外侧拖动仍按行框选\n- 中文按词选择：双击按词选中（中英文都适用），三击选中整行；双击/三击后拖动按词或按行扩展\n- 点击行首留白（行号区）选中整行；拖动仍是框选\n- 修复点击定位：点文字中间时光标落在点击的字符上，不再跳到行首；代码块与行内控件缝隙也能正确定位\n- 拖选时保持渲染态，松手后才显示 Markdown 标记\n- 缺失图片/嵌入占位改用 SVG 图标，不再依赖 emoji 字体\n\n**导出**\n\n- PDF 现场面板：纸张（A4 / A3 / A5 / B5 / Letter / Legal / Tabloid）、四边独立页边距、导出主题、作者、页眉页脚占位符、一级标题另起一页、附加 HTML、导出后自动打开\n- 页眉页脚支持三段（左 / 中 / 右）与 `${title}` `${author}` `${date}` `${pageNo}` 等占位符；页脚留空保留页码\n- 可选从 YAML frontmatter 覆盖 title / author / header / footer（默认关闭，避免别人的笔记改掉你的导出设置）\n- PDF 选项改为可折叠分组，面板更短\n\n**属性与设置**\n\n- 属性超过 8 行自动分双栏（窄窗口仍为单栏）；「+ 属性」提供常用预设：创建时间、修改时间、标签、别名、状态\n- 文档已有 `updated` 字段时，保存自动推进到当前分钟；`created` 不会被改写\n- 每个数字/缩放设置增加恢复默认按钮（含滑块与插件数字项）\n- 桌面端缩放改为整体页面缩放：标题栏、侧栏、菜单、正文一起放大；浏览器与移动端仍只缩放正文\n- 工具栏顶部 / 底部 / 浮动三选一互斥，三个都不选即隐藏\n\n**界面与窗口**\n\n- 全局快捷键唤起主窗口：设置 › 收集与日记 › 快速捕获与快捷键里录制；依赖「关闭窗口时保持后台运行」\n- 修复后台常驻时关闭窗口、弹窗内 Ctrl+W 报 ACL destroy 错误\n- 修复刚启动就 Ctrl+R 后最大化状态丢失\n- 手机打开设置不再自动聚焦搜索框，避免软键盘挡住半屏\n- 浮动预览：嵌入图片正常渲染；支持数学公式与表格编辑；按住 Ctrl/Cmd 悬停约 300ms 弹出预览，可固定窗口并在预览 / 编辑间切换\n- Callout 只保留左侧折叠箭头；点标题栏空白折叠 / 展开，标题文字仍只用于编辑\n\n**图片**\n\n- 自定义图片目录支持工作区根：`/assets` 表示当前工作区根目录，`/` 是工作区根本身\n- 修复浮动预览里相对路径图片不显示\n\n**工作区**\n\n- 移出工作区时立即停止该库的索引，并作废迟到的扫描结果；打开大文件夹后马上移出不再卡住界面\n\n**平台**\n\n- Windows、macOS（universal）、Linux、Android 同步发布；Android versionCode 3022\n\n**验证**\n\n- `npm test` 1016/1016；新增/更新文本选择、块拖拽、PDF 选项、界面缩放、窗口焦点、工作区移出等用例\n- 浏览器核心套件发版前全绿；Windows 真机：关闭应用正常退出",
-  "pub_date": "2026-12-03T17:07:18.010Z",
+  "version": "0.3.12",
+  "notes": "0.3.12 加入双栏分屏与全局查找替换，并集中修正输入法、表格、文件树与每日笔记的细节。本版 Windows / macOS / Linux / Android 同步发布。\n\n**分屏**\n\n- 向右分屏：`Ctrl+Alt+\\`；向下分屏在命令面板或文件树右键里选\n- 两栏各自独立的标签与文档，可拖动中间分隔条调大小；记住上次使用的分屏方向\n- 文件树右键可直接「在右侧分屏 / 在下方分屏」打开目标笔记\n- 分屏时正文临时使用全宽，每栏有自己的工具栏、右键菜单与页面内标题\n- 同一篇笔记在两栏同时打开会同步编辑；「退出分屏」保留两栏里的文档\n- 分屏状态下从外部拖入图片或文件，落在指针所在的那一栏\n\n**全局查找替换（内测）**\n\n- 菜单「编辑 › 在文件中替换…」或命令面板搜「全局替换」；编辑器里选中文字再打开会直接作为查找词\n- 五种方式：文字（区分大小写 / 全词）、正则（支持 `$1` 与命名分组）、标签（含属性 tags）、双链（保留别名/标题/嵌入）、属性（改字段名或值）\n- 先预览「N 个文件 · M 处」，可逐文件勾选、限定到某个文件夹；只读文档会标出并跳过\n- 整批替换一次撤销；标签、双链、属性按语义处理，不改代码块与行内代码里的内容\n\n**编辑与输入**\n\n- 输入法组合提交范围兜底：空行里开始拼音组合时，不再把下一行的标题/引用前缀一起删掉\n- 文本拖动只在「已有选区 + 按在选区内」时接管；Callout 标题、代码块头部、表格与任务复选框保持原来的单击行为\n- 表格删除行列只删目标行列；从表格手柄打开菜单时不再默认删表头或第一列\n- 粘贴剪贴板图片统一命名为 `pasted`，不再出现多份同名随机串\n- 全选与智能选择、行内重命名的焦点与 `Ctrl+A` 修复\n- 文件树内 `Ctrl+F` 只过滤目录树（匹配相对路径并保留祖先目录），不切换全文搜索\n- 大纲支持全部折叠 / 全部展开，折叠状态按文档记住；外部重载后浮动大纲会自动刷新\n\n**每日笔记与更新**\n\n- 新建每日笔记时先选「大纲 / 文档」，再选模板；模板文件从默认工作区选择\n- 应用内「更新说明」改为从在线 notes 索引获取，不再依赖安装包里预置的文案\n- 快捷键冲突提示会写明冲突的具体命令；修复数学块快捷键冲突与粘贴提示\n\n**平台**\n\n- Windows、macOS（universal）、Linux、Android 同步发布；Android versionCode 3024\n\n**验证**\n\n- `npm test` 1043/1043；新增/更新分屏、全局替换、输入法组合、文本拖动、表格删除、文件树过滤、大纲折叠等用例\n- 浏览器核心套件发版前全绿",
+  "pub_date": "2026-12-04T20:55:43.070Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://count.morz.app/v0.3.11/Morz_0.3.11_x64-setup.exe?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcW1VRS9aWS9ibi9FU0h2dGtOcUtrOFZab3VDU256dzkrVEhadVV2bVN6UytDUU10cEYvSi9jTHRLVWp0RFB4TFdDVUd3eFlISnFaV1RyRVU3eG5ZMEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzE1NTQzCWZpbGU6TW9yel8wLjMuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4xMQo3RVN1eStiUjcvZFBHMG5iajgxSHozeHlHcEhmbUJNUUZLRkd5NHRKUklFSlN4akoySVloUXZONjFxWHFFUDNOT2RRZCsyWTY0ajFXSTFZQkZwRXdCUT09Cg=="
+      "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_x64-setup.exe?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWt0dzFKbUc3SlRva2F1SDhSREdPR1Nwb3NYRFNSNDVHWmJOL1lraWhIbXYwYTRwWW9Vb1dwMzFyTlVpZU5rMEJhN1I1TWhnYThkR3NyMDJQVTVnZWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDE1OTg0CWZpbGU6TW9yel8wLjMuMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4xMgpwaXFrcXdtcjRhZm4weVpYNkI5empRVU04VGhQY1lXQ1R5Z2YxTWw2R1ZJZEx0ZHBxUVl4VzVhZU1pcjNCUHRLNG5vaXJSNGxiS2psZ0RrbUxTMTBEdz09Cg=="
     },
     "linux-x86_64": {
-      "url": "https://count.morz.app/v0.3.11/Morz_0.3.11_amd64.AppImage?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXJvOFI1S2tpSUdtck1RSTgwRmM4Q2dKdXB2WUxSbXJjY2tkS3hKM2RZaUQxL3IydFNENExXeXZmSlkrakdMTnFYMTd1RzhTRHN2cFJEUWhVRXc1SkFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzE3MjAxCWZpbGU6TW9yel8wLjMuMTFfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMTEKckJ0VHdxcjY1TlBMVmR6ZzR5TFZxcXFKUERYa1g1QmVEbW0vcUlxS042RCtlSU1laDZmOXUwKzVUKzN5NzVzYURpeW0veS85V3o1MGNwTitFcW9kQ1E9PQo="
-    },
-    "darwin-aarch64": {
-      "url": "https://count.morz.app/v0.3.11/Morz_0.3.11_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXFWUndjRHZnN2RhSHVRU2FvUUFLSkFLTi9uUHo1QXUySUVyTzVuQmVxMkNVMStQYm1EVnNwbi91b2FNbzlKL2hwcEZrdFU5elAxZWFnMnJiS0RTYkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzE1Mzc5CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjExClFxSEx3WURYeXdNU3VQVnZSdFhGLzZHVm5hcEtWcjlYa2QvSnJZVmpHUzdkSFdMZEQ3SUdRcGhVTWUvRUVwZ3BXTXovaFE2d3dLNlpjN0h3ZmRaMkJ3PT0K"
-    },
-    "darwin-x86_64": {
-      "url": "https://count.morz.app/v0.3.11/Morz_0.3.11_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXFWUndjRHZnN2RhSHVRU2FvUUFLSkFLTi9uUHo1QXUySUVyTzVuQmVxMkNVMStQYm1EVnNwbi91b2FNbzlKL2hwcEZrdFU5elAxZWFnMnJiS0RTYkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzE1Mzc5CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjExClFxSEx3WURYeXdNU3VQVnZSdFhGLzZHVm5hcEtWcjlYa2QvSnJZVmpHUzdkSFdMZEQ3SUdRcGhVTWUvRUVwZ3BXTXovaFE2d3dLNlpjN0h3ZmRaMkJ3PT0K"
+      "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_amd64.AppImage?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWxYU3FGZ0ozV2VmMFpPSWtBZ2IxM0RYZFloL0V0cWF3eHVIN3Z0SERCdSs2NVNpVnhRenZiNitKaStneVdTb0hBaW0zcE14dE16cDZaTU9HQi9hK2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDE3NzMwCWZpbGU6TW9yel8wLjMuMTJfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMTIKMFprdENCaCtmMEg5NDRNRkZxWFBLa2E1dVppeW4wa2l4VGdnMzBYYks1azZ0ODMxZWJpS3duMDIvaEVzc2Z1b21HWmF1bmVVTmR3dEVmUTlGcWVDRFE9PQo="
     }
   },
   "android": {
-    "url": "https://count.morz.app/v0.3.11/Morz_0.3.11_android.apk?via=updater",
-    "sha256": "edfd284a57750de8969b8844e0689b1fca6bc952d27cf48edd95cca08bf1f30b"
+    "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_android.apk?via=updater",
+    "sha256": "b529215e4c6661747addcd4795b6754579297d8fa0a3281ef438769a821a58e4"
   }
 }
