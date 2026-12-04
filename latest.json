@@ -1,7 +1,7 @@
 {
   "version": "0.3.12",
   "notes": "0.3.12 加入双栏分屏与全局查找替换，并集中修正输入法、表格、文件树与每日笔记的细节。本版 Windows / macOS / Linux / Android 同步发布。\n\n**分屏**\n\n- 向右分屏：`Ctrl+Alt+\\`；向下分屏在命令面板或文件树右键里选\n- 两栏各自独立的标签与文档，可拖动中间分隔条调大小；记住上次使用的分屏方向\n- 文件树右键可直接「在右侧分屏 / 在下方分屏」打开目标笔记\n- 分屏时正文临时使用全宽，每栏有自己的工具栏、右键菜单与页面内标题\n- 同一篇笔记在两栏同时打开会同步编辑；「退出分屏」保留两栏里的文档\n- 分屏状态下从外部拖入图片或文件，落在指针所在的那一栏\n\n**全局查找替换（内测）**\n\n- 菜单「编辑 › 在文件中替换…」或命令面板搜「全局替换」；编辑器里选中文字再打开会直接作为查找词\n- 五种方式：文字（区分大小写 / 全词）、正则（支持 `$1` 与命名分组）、标签（含属性 tags）、双链（保留别名/标题/嵌入）、属性（改字段名或值）\n- 先预览「N 个文件 · M 处」，可逐文件勾选、限定到某个文件夹；只读文档会标出并跳过\n- 整批替换一次撤销；标签、双链、属性按语义处理，不改代码块与行内代码里的内容\n\n**编辑与输入**\n\n- 输入法组合提交范围兜底：空行里开始拼音组合时，不再把下一行的标题/引用前缀一起删掉\n- 文本拖动只在「已有选区 + 按在选区内」时接管；Callout 标题、代码块头部、表格与任务复选框保持原来的单击行为\n- 表格删除行列只删目标行列；从表格手柄打开菜单时不再默认删表头或第一列\n- 粘贴剪贴板图片统一命名为 `pasted`，不再出现多份同名随机串\n- 全选与智能选择、行内重命名的焦点与 `Ctrl+A` 修复\n- 文件树内 `Ctrl+F` 只过滤目录树（匹配相对路径并保留祖先目录），不切换全文搜索\n- 大纲支持全部折叠 / 全部展开，折叠状态按文档记住；外部重载后浮动大纲会自动刷新\n\n**每日笔记与更新**\n\n- 新建每日笔记时先选「大纲 / 文档」，再选模板；模板文件从默认工作区选择\n- 应用内「更新说明」改为从在线 notes 索引获取，不再依赖安装包里预置的文案\n- 快捷键冲突提示会写明冲突的具体命令；修复数学块快捷键冲突与粘贴提示\n\n**平台**\n\n- Windows、macOS（universal）、Linux、Android 同步发布；Android versionCode 3024\n\n**验证**\n\n- `npm test` 1043/1043；新增/更新分屏、全局替换、输入法组合、文本拖动、表格删除、文件树过滤、大纲折叠等用例\n- 浏览器核心套件发版前全绿",
-  "pub_date": "2026-12-04T20:55:43.070Z",
+  "pub_date": "2026-12-04T23:21:55.650Z",
   "platforms": {
     "windows-x86_64": {
       "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_x64-setup.exe?via=updater",
@@ -10,6 +10,14 @@
     "linux-x86_64": {
       "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_amd64.AppImage?via=updater",
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWxYU3FGZ0ozV2VmMFpPSWtBZ2IxM0RYZFloL0V0cWF3eHVIN3Z0SERCdSs2NVNpVnhRenZiNitKaStneVdTb0hBaW0zcE14dE16cDZaTU9HQi9hK2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDE3NzMwCWZpbGU6TW9yel8wLjMuMTJfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMTIKMFprdENCaCtmMEg5NDRNRkZxWFBLa2E1dVppeW4wa2l4VGdnMzBYYks1azZ0ODMxZWJpS3duMDIvaEVzc2Z1b21HWmF1bmVVTmR3dEVmUTlGcWVDRFE9PQo="
+    },
+    "darwin-aarch64": {
+      "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_universal.app.tar.gz?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWd2SnNEcFhWaUQ1VFhRc3BHNEwrRkx1cVRtZExDTWFTRGNENzgrWnFuaFlzcml6YllxQmFkSVkya1dyQ3RIa2s1OFAxc3QyZnI2TmNyYm1SUG82bmc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI1OTQ0CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjEyCjJBK1M2V2E3azA0bW1CZURxMTNUR2YrWDFDRU9lSFByRTZDU1pIam1wVUVRMElkMTBheFhZTUw5MDA1S1oxY283Y1RxTlBtK0RKZE1TODFOWkhGNEFRPT0K"
+    },
+    "darwin-x86_64": {
+      "url": "https://count.morz.app/v0.3.12/Morz_0.3.12_universal.app.tar.gz?via=updater",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcWd2SnNEcFhWaUQ1VFhRc3BHNEwrRkx1cVRtZExDTWFTRGNENzgrWnFuaFlzcml6YllxQmFkSVkya1dyQ3RIa2s1OFAxc3QyZnI2TmNyYm1SUG82bmc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI1OTQ0CWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjEyCjJBK1M2V2E3azA0bW1CZURxMTNUR2YrWDFDRU9lSFByRTZDU1pIam1wVUVRMElkMTBheFhZTUw5MDA1S1oxY283Y1RxTlBtK0RKZE1TODFOWkhGNEFRPT0K"
     }
   },
   "android": {
