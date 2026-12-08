@@ -10,14 +10,6 @@
     "linux-x86_64": {
       "url": "https://count.morz.app/v0.3.14/Morz_0.3.14_amd64.AppImage?via=updater",
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcXZ1cXg0SlZkek5xaWNZSzYwTXIwbXhqc3VZWE5uZ1g1aWpuUjZ3LzVlZmh3eUVxOXN6b1RTaGNLVnV6c3g0NFg5MlU3NGFJeFpTSXY1anZIWHRPK0EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTg2ODM5CWZpbGU6TW9yel8wLjMuMTRfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMTQKOXErQzd4bHhpU0tCS1NuUFBLQ1ZhWUE2ejI2WnRsRHI3aUhFekJSM2RiMWJpUlVLbVBmTExrL2FGVk9CQy95OWhiQ3dYakNZMXFjUHFjN2xsb3hpQUE9PQo="
-    },
-    "darwin-aarch64": {
-      "url": "https://count.morz.app/v0.3.14/Morz_0.3.14_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcW5NSzdrZHZ0RTVWcFZEZzRmSXNHSW5nNXAyWHBqNFFnWTRWZGJPUmxvNU9GUG9hRGZNaW5sNEMxNHZuMUtZUGtsMmRPVTVES0JwQVBmeUlrZnhUS0FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTc5OTcxCWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjE0CkxScGhNWEh1dFZUbXdLS1lRWU8vMEphenRQUUJBd2hkcDhVVk1LSmFnVXhDWWwraUhNY1FiRWxTNGFtVnlkNVkvbDVaSWQrTGtRbThZbE1BS0ZkUkJnPT0K"
-    },
-    "darwin-x86_64": {
-      "url": "https://count.morz.app/v0.3.14/Morz_0.3.14_universal.app.tar.gz?via=updater",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSQWVreEY4dzNwcW5NSzdrZHZ0RTVWcFZEZzRmSXNHSW5nNXAyWHBqNFFnWTRWZGJPUmxvNU9GUG9hRGZNaW5sNEMxNHZuMUtZUGtsMmRPVTVES0JwQVBmeUlrZnhUS0FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTc5OTcxCWZpbGU6TW9yei5hcHAudGFyLmd6CXZlcnNpb246MC4zLjE0CkxScGhNWEh1dFZUbXdLS1lRWU8vMEphenRQUUJBd2hkcDhVVk1LSmFnVXhDWWwraUhNY1FiRWxTNGFtVnlkNVkvbDVaSWQrTGtRbThZbE1BS0ZkUkJnPT0K"
     }
   },
   "android": {
