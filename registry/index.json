@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 官方索引",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-08",
   "plugins": [
     {
       "id": "morz.extract-note",
@@ -140,6 +140,36 @@
       "sha256": {
         "manifest": "55e4e29795e24b23dd7eff98f106af74d3a7750fb94057afb57718aa0765e34a",
         "main": "dc85050f325a0b25aea13819e5d8cfca17e5b54df7730e72efd8dadcb53096ec"
+      }
+    },
+    {
+      "id": "morz.pet",
+      "name": "Momo",
+      "nameI18n": {
+        "zh": "墨墨"
+      },
+      "category": "fun",
+      "description": "A tuxedo cat that types along with you, naps when idle, grows with your writing, and peeks from the bottom edge.",
+      "descriptionI18n": {
+        "zh": "墨与纸的桌宠小猫：跟着你敲键盘、闲置打盹、按码字数长大，还会躲在窗口底边只露耳朵。"
+      },
+      "author": "Morz",
+      "repo": "cumany/morz-pet",
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "minAppVersion": "0.3.8",
+      "permissions": [
+        "settings",
+        "views"
+      ],
+      "icon": "icon.svg",
+      "changelog": "首个官方版本：跟打与打盹、右键互动、码字养成、躲猫猫、按键字符、嘴巴（默认关）、WebGL 丢失自动恢复。",
+      "homepage": "https://github.com/cumany/morz-pet",
+      "stars": 0,
+      "pushedAt": "2026-12-08",
+      "sha256": {
+        "manifest": "befea6dd6f67df1b8d3846cfc43095aa65f93985459920c9eab348e8e3e489a3",
+        "main": "d458f16c4bfdf7fcd3f4ad0614dd3bb62114ee17f602c1715457dab3005304ec"
       }
     }
   ],
