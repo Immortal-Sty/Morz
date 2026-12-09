@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "name": "Morz 官方索引",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "plugins": [
     {
       "id": "morz.extract-note",
       "name": "摘出为新文档",
+      "category": "editing",
       "description": "把选中的内容摘出为新文档，原文替换为指向它的链接。",
       "author": "Morz",
       "repo": "cumany/morz-extract-note",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.2.4",
       "permissions": [
         "vault:read",
@@ -20,46 +21,48 @@
         "settings"
       ],
       "icon": "icon.svg",
-      "changelog": "首个版本：选区摘出为新文档、双链/相对链接两种格式、失败自动回滚。",
+      "changelog": "1.0.1：补充分类元数据；插件名称/描述与运行时文案支持中英文（旧宿主回退中文）。",
       "homepage": "https://github.com/cumany/morz-extract-note",
       "stars": 0,
       "pushedAt": "2026-11-19",
       "sha256": {
-        "manifest": "389c4ec7f8050f605fcf988eb37f180236bf4ff04a9eba8833c620cfe08b36fc",
-        "main": "750ddf580bbd4b1f07b4a70bd5c138c76bd772a1d2375498f1fb68eebc4b9131"
+        "manifest": "89baf70a6b8c6c34663a49c0f6917ca972ea8f55fdeb27d77699b0bb937b90ad",
+        "main": "c09dfde1add9a4403f4fd6a9c7a003091be7ddc617821436ef4e94ad9b0309d7"
       }
     },
     {
       "id": "morz.reading-progress",
       "name": "阅读进度",
+      "category": "navigation",
       "description": "在状态栏显示当前文档的阅读进度和剩余时间。",
       "author": "Morz",
       "repo": "cumany/morz-reading-progress",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.2.0",
       "permissions": [
         "workspace",
         "settings"
       ],
       "icon": "icon.svg",
-      "changelog": "首个版本：状态栏阅读进度、剩余时间与显示方式切换。",
+      "changelog": "1.0.1：补充分类元数据；插件名称/描述与运行时文案支持中英文（旧宿主回退中文）。",
       "homepage": "https://github.com/cumany/morz-reading-progress",
       "stars": 0,
       "pushedAt": "2026-11-14",
       "sha256": {
-        "manifest": "bb04a25e1aa8f0d5558eee34e3b0c379879bea4d0ec0adfb48138d59c09f90cb",
-        "main": "69d1fe5bfb7335bd0ea9548383f36c08af6190894ca705f3bf7bcd75061ba4a6"
+        "manifest": "fdbc9f5b66c03c5cb34935314bf6412a0f5f53bea96ce6cfef9bb5ded594f755",
+        "main": "e09722ad97a9e793d9d7215b216426a09c44c684a3247cba0a662814bcfbc6c3"
       }
     },
     {
       "id": "morz.unused-assets",
       "name": "未引用资源清理",
+      "category": "files",
       "description": "扫描全库没有被任何 Markdown 引用的图片与附件，勾选后移入回收站。",
       "author": "Morz",
       "repo": "cumany/morz-unused-assets",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.2.4",
       "permissions": [
         "vault:read",
@@ -69,23 +72,24 @@
         "settings"
       ],
       "icon": "icon.svg",
-      "changelog": "首个版本：全库引用扫描、体积报告、勾选移入回收站。",
+      "changelog": "1.0.1：补充分类元数据；插件名称/描述与运行时文案支持中英文（旧宿主回退中文）。",
       "homepage": "https://github.com/cumany/morz-unused-assets",
       "stars": 0,
       "pushedAt": "2026-11-19",
       "sha256": {
-        "manifest": "18371d96af5f5eb50908ae0d74dda5f490267b3dabe2e2309dbd00922a7083be",
-        "main": "c8872e5a32f5d3f79fa9c1b5e34ac834eca26847cd153c862a65c5e2d06731fa"
+        "manifest": "c510168248bfe3fa6a00e3ed7d031f468e5532ff80ea6086ab1e095ff153e9f6",
+        "main": "3455eaa353e11de6e2b4549f705d2d6b38469aff8571549bddd344d1e97af4d9"
       }
     },
     {
       "id": "smart-filter",
       "name": "智能筛选",
+      "category": "data",
       "description": "按目录/标签/frontmatter 条件筛选全库文件，表格/列表/画廊视图，支持分页、结果内快速筛选、排序、选列与预设；frontmatter 标量可直接就地编辑。",
       "author": "Morz",
       "repo": "cumany/morz-smart-filter",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.2.0",
       "permissions": [
         "vault:read",
@@ -94,52 +98,55 @@
         "views",
         "settings"
       ],
-      "changelog": "首个版本：目录/标签/全文/任意 frontmatter 条件筛选，表格、列表与画廊三种视图，预设与就地编辑。",
+      "changelog": "1.0.1：补充分类元数据（数据任务）。",
       "stars": 0,
       "pushedAt": "2026-11-14",
       "sha256": {
-        "manifest": "168c8cb3735482818f39678ddba4ee0c1dc89bc9ced3bdc68bb1519684dafc00",
+        "manifest": "a02941e7dce7eb6720e0907bf2fac15b6b0ec013a3e84d20037fea4edd9ab75f",
         "main": "fa03990a316fd7cafde74f2aa9db0746855638f8b84ad39cc87e13e20a44591e"
-      }
+      },
+      "icon": "icon.svg"
     },
     {
       "id": "morz.drawio",
       "name": "drawio",
+      "category": "visualization",
       "description": "渲染 drawio 图（官方 GraphViewer），XML 内联可离线。",
       "author": "Morz",
       "repo": "cumany/morz-drawio",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.3.5",
       "permissions": [
         "http"
       ],
       "icon": "icon.svg",
-      "changelog": "首个版本：```drawio 代码块渲染为 SVG，viewer.min.js 随 release 发布并做 sha256 校验。",
+      "changelog": "1.0.1：补充分类元数据；插件名称/描述与运行时文案支持中英文（旧宿主回退中文）。",
       "homepage": "https://github.com/cumany/morz-drawio",
       "sha256": {
-        "manifest": "e2c48543d3d0dcaa10e122af515a3fb30953dfb907031b0e77647718f29c685a",
-        "main": "6edb585f292c5eb311a43c629e350aa4c3663564dd07774113d26aa2b73cd8b9"
+        "manifest": "760528daf9210413fb2c84b7d590715e8d4cae0d168266dbb2938c30db2de826",
+        "main": "b635b7a11c4b032dd3fa941cf37b68e37c96cfb1753f6a6bfc295135148ae1ca"
       }
     },
     {
       "id": "morz.plantuml",
       "name": "PlantUML",
+      "category": "visualization",
       "description": "PlantUML 图离线渲染：Rust 原生引擎，无需 Java / Graphviz，源码不出本机。",
       "author": "Morz",
       "repo": "cumany/morz-plantuml",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.3.5",
       "permissions": [
         "http"
       ],
       "icon": "icon.svg",
-      "changelog": "首个版本：```plantuml 代码块离线渲染为 SVG，wasm 随 release 发布并做 sha256 校验。",
+      "changelog": "1.0.1：补充分类元数据；插件名称/描述与运行时文案支持中英文（旧宿主回退中文）。",
       "homepage": "https://github.com/cumany/morz-plantuml",
       "sha256": {
-        "manifest": "55e4e29795e24b23dd7eff98f106af74d3a7750fb94057afb57718aa0765e34a",
-        "main": "dc85050f325a0b25aea13819e5d8cfca17e5b54df7730e72efd8dadcb53096ec"
+        "manifest": "474b27cfceefb40ec682338d3c8be4b04b5d2b117ae26b85079b608d6d0f9762",
+        "main": "c905f6b529d7add0cc4742be60d55cb4df18344ab81ae830b476574a1395c868"
       }
     },
     {
