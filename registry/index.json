@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Morz 官方索引",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "plugins": [
     {
       "id": "morz.extract-note",
@@ -155,21 +155,21 @@
       },
       "author": "Morz",
       "repo": "cumany/morz-pet",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
       "minAppVersion": "0.3.8",
       "permissions": [
         "settings",
         "views"
       ],
       "icon": "icon.svg",
-      "changelog": "首个官方版本：跟打与打盹、右键互动、码字养成、躲猫猫、按键字符、嘴巴（默认关）、WebGL 丢失自动恢复。",
+      "changelog": "1.0.1：气泡贴近猫头，长文本向上展开不挡脸；右键互动与摸头先锁住鼠标视线，完整播完动作，不再被光标打断。",
       "homepage": "https://github.com/cumany/morz-pet",
       "stars": 0,
-      "pushedAt": "2026-12-08",
+      "pushedAt": "2026-12-09",
       "sha256": {
-        "manifest": "befea6dd6f67df1b8d3846cfc43095aa65f93985459920c9eab348e8e3e489a3",
-        "main": "d458f16c4bfdf7fcd3f4ad0614dd3bb62114ee17f602c1715457dab3005304ec"
+        "manifest": "169c3303d514bba24712dbcf801f8f93ec06632c47b8af197d92d67bd7dbbf1d",
+        "main": "680f52cfac1ac226b296f3f2dfb10461138671a468c11a9548ee490229b84d36"
       }
     }
   ],
