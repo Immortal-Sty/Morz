@@ -162,21 +162,21 @@
       },
       "author": "Morz",
       "repo": "cumany/morz-pet",
-      "version": "1.0.1",
-      "tag": "v1.0.1",
+      "version": "1.0.2",
+      "tag": "v1.0.2",
       "minAppVersion": "0.3.8",
       "permissions": [
         "settings",
         "views"
       ],
       "icon": "icon.svg",
-      "changelog": "1.0.1：气泡贴近猫头，长文本向上展开不挡脸；右键互动与摸头先锁住鼠标视线，完整播完动作，不再被光标打断。",
+      "changelog": "1.0.2：喵龄与养成恢复为 60 秒节奏保存，并在互动/升级/关窗时补写；另保留本地恢复快照，更新或卸载重装后不再清零。右键互动延长到 2–3.2 秒，动作期间卡片内外的鼠标移动都不会抢视线。",
       "homepage": "https://github.com/cumany/morz-pet",
       "stars": 0,
-      "pushedAt": "2026-12-09",
+      "pushedAt": "2026-12-10",
       "sha256": {
-        "manifest": "169c3303d514bba24712dbcf801f8f93ec06632c47b8af197d92d67bd7dbbf1d",
-        "main": "680f52cfac1ac226b296f3f2dfb10461138671a468c11a9548ee490229b84d36"
+        "manifest": "f7b9fbea50c0ded6e53301aaf3859bad1689375899a4cc5243946259de259d87",
+        "main": "e346f46ce14343a676e37f18856ff301082edc560de07ca9fd88012132c4259e"
       }
     }
   ],
