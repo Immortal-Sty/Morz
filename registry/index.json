@@ -178,6 +178,40 @@
         "manifest": "f7b9fbea50c0ded6e53301aaf3859bad1689375899a4cc5243946259de259d87",
         "main": "e346f46ce14343a676e37f18856ff301082edc560de07ca9fd88012132c4259e"
       }
+    },
+    {
+      "id": "morz-neovim",
+      "name": "Morz Neovim",
+      "nameI18n": {
+        "zh": "Morz Neovim"
+      },
+      "description": "Use a real Neovim for source-mode editing in Morz",
+      "descriptionI18n": {
+        "zh": "在 Morz 源码模式中使用真实 Neovim 编辑"
+      },
+      "category": "editing",
+      "author": "Immortal-Sty",
+      "repo": "Immortal-Sty/morz-neovim",
+      "version": "0.1.1",
+      "tag": "v0.1.1",
+      "minAppVersion": "0.3.16",
+      "permissions": [
+        "tools",
+        "workspace",
+        "editor:insert",
+        "editor:direct",
+        "views",
+        "settings"
+      ],
+      "tools": [
+        "neovim"
+      ],
+      "changelog": "首个版本：在源码模式中通过 ctx.tools 启动真实 Neovim（外部工具）。",
+      "homepage": "https://github.com/Immortal-Sty/morz-neovim",
+      "sha256": {
+        "manifest": "3c870496b8be7d014f4fa6a372a1aa4713dd3db784fc828b390fe4fae1048955",
+        "main": "596aee10313432756410f9503961d493412fc611151c9d8a7300ee3cbc20c545"
+      }
     }
   ],
   "themes": [
